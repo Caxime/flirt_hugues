@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Proposition 💌</title>
+
+<!-- Google Font -->
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;700&display=swap" rel="stylesheet">
+
+<style>
+    * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        font-family: 'Poppins', sans-serif;
+    }
+
+    body {
+        height: 100vh;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        background: linear-gradient(135deg, #ff758c, #ff7eb3);
+        overflow: hidden;
+    }
+
+    .card {
+        background: rgba(255, 255, 255, 0.15);
+        backdrop-filter: blur(15px);
+        border-radius: 20px;
+        padding: 40px 60px;
+        text-align: center;
+        box-shadow: 0 15px 35px rgba(0,0,0,0.2);
+        color: white;
+        animation: fadeIn 1s ease;
+        position: relative;
+    }
+
+    h1 {
+        font-size: 28px;
+        margin-bottom: 30px;
+        font-weight: 600;
+    }
+
+    .buttons {
+        display: flex;
+        justify-content: center;
+        gap: 20px;
+    }
+
+    button {
+        padding: 12px 25px;
+        font-size: 16px;
+        border-radius: 50px;
+        border: none;
+        cursor: pointer;
+        transition: all 0.3s ease;
+    }
+
+    #yes {
+        background: #00c853;
+        color: white;
+        box-shadow: 0 5px 15px rgba(0, 200, 83, 0.4);
+    }
+
+    #yes:hover {
+        transform: scale(1.1);
+        box-shadow: 0 8px 20px rgba(0, 200, 83, 0.6);
+    }
+
+    #no {
+        background: #ff1744;
+        color: white;
+        position: relative;
+        box-shadow: 0 5px 15px rgba(255, 23, 68, 0.4);
+    }
+
+    #message {
+        margin-top: 25px;
+        font-size: 20px;
+        display: none;
+        animation: pop 0.6s ease forwards;
+    }
+
+    @keyframes fadeIn {
+        from { opacity: 0; transform: translateY(20px); }
+        to { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes pop {
+        0% { transform: scale(0.5); opacity: 0; }
+        100% { transform: scale(1); opacity: 1; }
+    }
+
+    /* Responsive */
+    @media(max-width: 500px){
+        .card{
+            padding: 30px;
+        }
+        h1{
+            font-size: 22px;
+        }
+    }
+</style>
+</head>
+
+<body>
+
+<div class="card">
+    <h1>Veux-tu sortir avec moi ? 💕</h1>
+    <div class="buttons">
+        <button id="yes">Oui 😍</button>
+        <button id="no">Non 😅</button>
+    </div>
+    <div id="message"></div>
+</div>
+
+<script>
+    const noButton = document.getElementById('no');
+    const yesButton = document.getElementById('yes');
+    const message = document.getElementById('message');
+
+    function moveNoButton() {
+        const x = Math.random() * (window.innerWidth - 100);
+        const y = Math.random() * (window.innerHeight - 100);
+        noButton.style.position = 'absolute';
+        noButton.style.left = x + 'px';
+        noButton.style.top = y + 'px';
+    }
+
+    noButton.addEventListener('mouseover', moveNoButton);
+
+    yesButton.addEventListener('click', () => {
+        message.textContent = "😍 Super ! Je suis le plus heureux ! 💖";
+        message.style.display = 'block';
+        noButton.style.display = 'none';
+        yesButton.style.display = 'none';
+    });
+
+    noButton.addEventListener('click', () => {
+        message.textContent = "😏 Même si tu dis non… je t’aime quand même 😌";
+        message.style.display = 'block';
+        noButton.style.display = 'none';
+        yesButton.style.display = 'none';
+    });
+</script>
+
+</body>
+</html>
